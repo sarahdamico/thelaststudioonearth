@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Build SweepHearts - thelaststudioonearth</title>
+  <meta name="description" content="Step by step: build SweepHearts from source, connect it to your own Firebase project, and install it on your family's Android phones.">
+  <link rel="icon" href="../../assets/sweephearts-icon.png">
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../../">thelaststudioonearth</a>
+    <nav>
+      <a href="../../">Home</a>
+      <a href="../" aria-current="page">Projects</a>
+    </nav>
+  </header>
+
+  <main>
+    <p><a href="./">&larr; SweepHearts</a></p>
+    <h1>Build SweepHearts yourself</h1>
+    <p>
+      This guide takes you from the source code to SweepHearts running on your family's phones, connected to a
+      Firebase project that you own. Plan on about an hour the first time. Nothing here costs money: Firebase's free
+      Spark plan covers everything SweepHearts does.
+    </p>
+
+    <div class="note warn">
+      <p><strong>Android only.</strong> SweepHearts runs on Android phones (Android 8.0 or newer). There is no iPhone version.</p>
+    </div>
+
+    <nav class="toc" aria-label="Steps">
+      <ol>
+        <li><a href="#tools">Install the tools</a></li>
+        <li><a href="#code">Get the code</a></li>
+        <li><a href="#firebase-project">Create your Firebase project</a></li>
+        <li><a href="#android-app">Register the Android app</a></li>
+        <li><a href="#sign-in">Turn on Google sign-in</a></li>
+        <li><a href="#json">Download google-services.json</a></li>
+        <li><a href="#firestore">Create the database</a></li>
+        <li><a href="#rules">Publish the security rules</a></li>
+        <li><a href="#build">Build the app</a></li>
+        <li><a href="#install">Install it on phones</a></li>
+        <li><a href="#first-run">Set up your household</a></li>
+        <li><a href="#updating">Updating to a newer version</a></li>
+        <li><a href="#troubleshooting">Troubleshooting</a></li>
+      </ol>
+    </nav>
+
+    <section class="step" id="tools">
+      <h2>1. Install the tools</h2>
+      <p>On a Windows, macOS, or Linux computer, install:</p>
+      <ul>
+        <li><a href="https://git-scm.com/downloads">Git</a>, to download the code.</li>
+        <li><strong>Java 25</strong> (JDK 25), for example <a href="https://adoptium.net/">Eclipse Temurin 25</a>. The build requires exactly this version.</li>
+        <li><a href="https://developer.android.com/studio">Android Studio</a>, which brings the Android SDK. In its SDK Manager, install <strong>Android SDK Platform 37</strong>.</li>
+      </ul>
+      <p>You'll also need a Google account to create the Firebase project, and a USB cable if you want to install the app straight from your computer.</p>
+    </section>
+
+    <section class="step" id="code">
+      <h2>2. Get the code</h2>
+      <p>The code is on GitHub at <a href="https://github.com/thelastmikeonearth/SweepHearts">github.com/thelastmikeonearth/SweepHearts</a>. Download it with:</p>
+      <pre><code>git clone https://github.com/thelastmikeonearth/SweepHearts.git
+cd SweepHearts</code></pre>
+      <p>
+        Open the <code>SweepHearts</code> folder in Android Studio and let it finish syncing. If it complains about the
+        Java version, go to <strong>Settings &rarr; Build, Execution, Deployment &rarr; Build Tools &rarr; Gradle</strong>
+        and set <strong>Gradle JDK</strong> to your Java 25.
+      </p>
+      <p>
+        Building from a terminal instead? Point <code>JAVA_HOME</code> at Java 25, and tell the build where the Android
+        SDK is, either with the <code>ANDROID_HOME</code> environment variable or a <code>local.properties</code> file
+        in the <code>SweepHearts</code> folder containing a line like <code>sdk.dir=C\:\\Users\\you\\AppData\\Local\\Android\\Sdk</code>.
+        Android Studio creates that file for you when it opens the project.
+      </p>
+    </section>
+
+    <section class="step" id="firebase-project">
+      <h2>3. Create your Firebase project</h2>
+      <p>
+        Firebase holds your household's data and handles sign-in. Each family that builds SweepHearts uses its own
+        project, so nobody else, including the studio, can see your data.
+      </p>
+      <ol class="steps">
+        <li>Go to the <a href="https://console.firebase.google.com/">Firebase console</a> and click <strong>Create a project</strong> (or <strong>Add project</strong>).</li>
+        <li>Give it any name, for example <em>our-sweephearts</em>.</li>
+        <li>Google Analytics isn't needed; you can turn it off.</li>
+        <li>Leave the project on the free <strong>Spark</strong> plan. You never need to add billing.</li>
+      </ol>
+    </section>
+
+    <section class="step" id="android-app">
+      <h2>4. Register the Android app</h2>
+      <p>First, get your computer's <strong>SHA-1 fingerprint</strong>. Google sign-in only works for apps whose signing key Firebase knows about. In the <code>SweepHearts</code> folder, run:</p>
+      <pre><code># macOS or Linux
+./gradlew signingReport
+
+# Windows
+gradlew.bat signingReport</code></pre>
+      <p>Find the section for <code>Variant: debug</code> and copy the <code>SHA1</code> line, which looks like <code>AB:CD:12:...</code>.</p>
+      <p>Then, in the Firebase console:</p>
+      <ol class="steps">
+        <li>On the project's overview page, click the <strong>Android</strong> icon to add an app.</li>
+        <li>For <strong>Android package name</strong>, enter exactly <code>com.thelaststudioonearth.sweephearts</code>.</li>
+        <li>Paste your SHA-1 into <strong>Debug signing certificate SHA-1</strong>.</li>
+        <li>Click <strong>Register app</strong>. You can skip the remaining steps of the wizard, including its download: the code is already set up for Firebase, and you'll download the config file in step 6, after sign-in is turned on.</li>
+      </ol>
+      <div class="note">
+        <p>
+          The fingerprint belongs to the computer that builds the app, not to the people who use it. Your family's phones
+          and Google accounts don't need their own. If you ever build on a second computer, add that computer's SHA-1 too:
+          <strong>Project settings &rarr; General &rarr; Your apps &rarr; Add fingerprint</strong>.
+        </p>
+      </div>
+    </section>
+
+    <section class="step" id="sign-in">
+      <h2>5. Turn on Google sign-in</h2>
+      <ol class="steps">
+        <li>In the console's menu, open <strong>Build &rarr; Authentication</strong> and click <strong>Get started</strong>.</li>
+        <li>On the <strong>Sign-in method</strong> tab, choose <strong>Google</strong>.</li>
+        <li>Switch it to <strong>Enable</strong>, pick a support email, and click <strong>Save</strong>.</li>
+      </ol>
+    </section>
+
+    <section class="step" id="json">
+      <h2>6. Download google-services.json</h2>
+      <p>This file tells the app which Firebase project to use. Download it now, after steps 4 and 5, because it includes the sign-in settings they create.</p>
+      <ol class="steps">
+        <li>Click the gear next to <strong>Project Overview</strong> and choose <strong>Project settings</strong>.</li>
+        <li>On the <strong>General</strong> tab, under <strong>Your apps</strong>, select the SweepHearts Android app.</li>
+        <li>Click <strong>google-services.json</strong> to download it.</li>
+        <li>Put it in the <code>app</code> folder of the code, so its path is <code>SweepHearts/app/google-services.json</code>, next to <code>app/build.gradle.kts</code>.</li>
+      </ol>
+      <div class="note warn">
+        <p>
+          Keep this file to yourself. It's listed in <code>.gitignore</code> so Git won't commit it; don't share it
+          or check it in anywhere public. If you change the fingerprints or sign-in settings later, download it again
+          and replace the old one.
+        </p>
+      </div>
+    </section>
+
+    <section class="step" id="firestore">
+      <h2>7. Create the database</h2>
+      <ol class="steps">
+        <li>In the console's menu, open <strong>Build &rarr; Firestore Database</strong> and click <strong>Create database</strong>.</li>
+        <li>Choose a location near you. It can't be changed later.</li>
+        <li>Choose <strong>Start in production mode</strong>. The next step replaces its locked-down default rules with SweepHearts' own.</li>
+      </ol>
+    </section>
+
+    <section class="step" id="rules">
+      <h2>8. Publish the security rules</h2>
+      <p>
+        The security rules decide who can read and change what: only members of a household see its chores, kids see
+        only their own, and so on. They live in the <code>firestore.rules</code> file at the top of the code. Until
+        they're published, the app can't read or save anything.
+      </p>
+      <h3>In the Firebase console (easiest)</h3>
+      <ol class="steps">
+        <li>Open <strong>Firestore Database</strong> and go to the <strong>Rules</strong> tab.</li>
+        <li>Delete everything in the editor.</li>
+        <li>Open <code>firestore.rules</code> in a text editor, copy all of it, and paste it in.</li>
+        <li>Click <strong>Publish</strong>.</li>
+      </ol>
+      <h3>Or from the command line</h3>
+      <p>
+        With <a href="https://nodejs.org/">Node.js</a> installed, from the <code>SweepHearts</code> folder. The code
+        is set up for the studio's own Firebase project, so first point it at yours with <code>firebase use --add</code>:
+      </p>
+      <pre><code>npm install
+npx firebase login
+npx firebase use --add      # pick your project and call it "default"
+npm run deploy:firestore</code></pre>
+    </section>
+
+    <section class="step" id="build">
+      <h2>9. Build the app</h2>
+      <p>From the <code>SweepHearts</code> folder, build the version meant for phones:</p>
+      <pre><code># macOS or Linux
+./gradlew assembleBeta
+
+# Windows
+gradlew.bat assembleBeta</code></pre>
+      <p>
+        The app ends up at <code>app/build/outputs/apk/beta/app-beta.apk</code>. The first build downloads a lot and
+        takes several minutes; later ones are much faster.
+      </p>
+      <p>
+        The beta build is optimized and signed with the same key as your SHA-1 from step 4, so Google sign-in works
+        with it. There's also a debug build (<code>assembleDebug</code>), but it's noticeably slower on a phone.
+      </p>
+    </section>
+
+    <section class="step" id="install">
+      <h2>10. Install it on phones</h2>
+      <p>Every phone in the family uses the same APK file. Pick whichever way is easier:</p>
+      <h3>Copy the file to the phone</h3>
+      <ol class="steps">
+        <li>Send <code>app-beta.apk</code> to the phone, for example through Google Drive, email, or a USB cable.</li>
+        <li>Open it on the phone. Android asks you to allow installing apps from that source (your browser, Drive, or Files app); allow it.</li>
+        <li>If Google Play Protect warns that it doesn't recognize the app, choose to install anyway. It warns because the app didn't come from the Play Store.</li>
+      </ol>
+      <h3>Install over USB</h3>
+      <ol class="steps">
+        <li>On the phone, turn on <strong>Developer options</strong> (tap <strong>Build number</strong> in <strong>Settings &rarr; About phone</strong> seven times), then turn on <strong>USB debugging</strong>.</li>
+        <li>Connect the phone and accept the prompt to trust the computer.</li>
+        <li>Run <code>adb install -r app/build/outputs/apk/beta/app-beta.apk</code>. (<code>adb</code> comes with Android Studio, in the SDK's <code>platform-tools</code> folder.)</li>
+      </ol>
+    </section>
+
+    <section class="step" id="first-run">
+      <h2>11. Set up your household</h2>
+      <ol class="steps">
+        <li>Open SweepHearts, sign in with Google, and confirm your name.</li>
+        <li>Choose <strong>Start a new household</strong> and give it a name.</li>
+        <li>To add family members: <strong>Settings &rarr; Current household &rarr; Add to household</strong>. Choose whether you're adding an adult or a kid, and the app shows a QR code and a 6-character code, good for 10 minutes.</li>
+        <li>On the other person's phone, install the app, sign in with their Google account, choose <strong>Join a household</strong>, and scan the QR code or type the code.</li>
+        <li>Add your chores in <strong>Settings &rarr; Chore Maker</strong>, and you're off.</li>
+      </ol>
+      <div class="note">
+        <p>
+          For chore reminders, each phone has to allow notifications from SweepHearts. The app asks when a reminder is
+          set up. On Android 12 and newer it may also ask to allow <strong>Alarms &amp; reminders</strong> so
+          notifications arrive right on time.
+        </p>
+      </div>
+    </section>
+
+    <section class="step" id="updating">
+      <h2>12. Updating to a newer version</h2>
+      <ol class="steps">
+        <li>Get the latest code: <code>git pull</code> in the <code>SweepHearts</code> folder.</li>
+        <li>Check whether the security rules changed: <code>git diff HEAD@{1} -- firestore.rules</code>. If it shows changes, publish the rules again as in step 8. New features often need new rules, and without them they'll fail with permission errors.</li>
+        <li>Build again (step 9) and install the new APK over the old one (step 10). Your data is safe: it lives in Firebase, not on the phone.</li>
+      </ol>
+    </section>
+
+    <section class="step" id="troubleshooting">
+      <h2>13. Troubleshooting</h2>
+      <table>
+        <thead>
+          <tr><th>What you see</th><th>What to do</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>The build stops because <code>google-services.json</code> is missing.</td>
+            <td>Put the file from step 6 at <code>app/google-services.json</code>.</td>
+          </tr>
+          <tr>
+            <td>The build complains about the Java version.</td>
+            <td>Install Java 25 and select it as the Gradle JDK (step 2), or point <code>JAVA_HOME</code> at it.</td>
+          </tr>
+          <tr>
+            <td>Google sign-in fails or closes right away.</td>
+            <td>The computer's SHA-1 is usually missing or wrong. Re-check step 4, make sure Google sign-in is enabled (step 5), then download <code>google-services.json</code> again (step 6), rebuild, and reinstall.</td>
+          </tr>
+          <tr>
+            <td>Signed in, but nothing loads or saves, or there are permission errors.</td>
+            <td>The security rules aren't published, or they're older than the app. Publish <code>firestore.rules</code> again (step 8).</td>
+          </tr>
+          <tr>
+            <td>The app says it can't connect.</td>
+            <td>SweepHearts needs the internet. Check the phone's connection and try again.</td>
+          </tr>
+          <tr>
+            <td>Chore reminders don't show up.</td>
+            <td>Allow notifications for SweepHearts in the phone's settings, and on Android 12 and newer allow <strong>Alarms &amp; reminders</strong>. A kid's reminder rings on the kid's phone, so allow them there.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    &copy; 2026 thelaststudioonearth
+  </footer>
+</body>
+</html>
