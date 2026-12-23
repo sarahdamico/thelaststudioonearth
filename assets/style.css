@@ -234,3 +234,31 @@ tr:last-child td { border-bottom: none; }
   font-size: 0.9rem;
   border-top: 1px solid var(--line);
 }
+
+.lead-small { color: var(--ink-soft); font-size: 1.1rem; max-width: 40rem; }
+
+.team {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.member {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.member img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.member h2 { margin: 1rem 1.25rem 0; font-size: 1.3rem; }
+.member .role { margin: 0.1rem 1.25rem 0; color: var(--teal); font-weight: 600; }
+.member p { margin: 0.6rem 1.25rem 1.25rem; }
+.member .role + p { margin-top: 0.6rem; }
