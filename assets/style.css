@@ -23,6 +23,7 @@ a:hover { color: var(--ink); }
 
 .site-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
@@ -284,3 +285,25 @@ tr:last-child td { border-bottom: none; }
 }
 
 .member p:last-child { margin: 0.9rem 0 0; color: var(--ink-soft); font-size: 0.95rem; }
+.menu-button {
+  display: none;
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.35rem;
+  color: var(--ink);
+  cursor: pointer;
+  line-height: 0;
+}
+
+/* On narrow screens the links fold into a menu behind the button. Without JavaScript they stay visible. */
+@media (max-width: 640px) {
+  .js .menu-button { display: block; }
+  .js .site-header nav { display: none; width: 100%; }
+  .js .site-header.menu-open nav { display: flex; flex-direction: column; }
+  .site-header nav a {
+    margin: 0;
+    padding: 0.75rem 0.25rem;
+    border-top: 1px solid var(--line);
+  }
+}
