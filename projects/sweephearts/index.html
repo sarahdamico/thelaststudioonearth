@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SweepHearts - thelaststudioonearth</title>
-  <meta name="description" content="SweepHearts: a shared chore schedule and shopping list for the whole household, on Android.">
+  <meta name="description" content="SweepHearts: shared chores and shopping lists for the whole household, on Android.">
   <link rel="icon" href="../../assets/sweephearts-icon.png">
   <link rel="stylesheet" href="../../assets/style.css">
   <script>document.documentElement.classList.add('js');</script>
@@ -28,49 +28,69 @@
       <img src="../../assets/sweephearts-icon.png" alt="SweepHearts app icon: a crayon heart holding a house, with a broom">
       <div>
         <h1>SweepHearts</h1>
-        <p>A shared chore schedule and shopping list for the whole household.</p>
+        <p>Chores and shopping, shared with the whole household.</p>
         <p><span class="badge">Android</span><span class="badge">Beta</span><span class="badge">Free</span></p>
       </div>
     </div>
 
     <p>
-      Everyone in the household sees the same chores and shopping lists, live, on their own phone.
-      SweepHearts keeps track of what's due, who did what, and what to buy, and kids get an app of their own.
+      Everyone in the house sees the same chore list and shopping lists on their own phone, so nobody has
+      to ask what still needs doing. Kids get a simpler app of their own.
     </p>
 
-    <a class="button" href="build.html">Build it yourself</a>
-    <a class="button secondary" href="https://github.com/thelastmikeonearth/SweepHearts">Source on GitHub</a>
+    <div class="shots">
+      <button class="shots-nav shots-prev" type="button" aria-label="Previous screenshots">&#8249;</button>
+      <ul class="shots-track" tabindex="0" aria-label="SweepHearts screenshots">
+        <li><figure>
+          <img src="../../assets/sweephearts/chores.png" width="540" height="1200" loading="lazy" alt="The Chores tab: overdue chores at the top, then today's, each with its room and who it's for">
+          <figcaption>Everything that's due, with what's overdue at the top.</figcaption>
+        </figure></li>
+        <li><figure>
+          <img src="../../assets/sweephearts/swipe.png" width="540" height="1200" loading="lazy" alt="A chore swiped open to show Backdate, Push, and Skip">
+          <figcaption>Swipe a chore to finish it, push it, or skip it.</figcaption>
+        </figure></li>
+        <li><figure>
+          <img src="../../assets/sweephearts/history.png" width="540" height="1200" loading="lazy" alt="The History tab: chores done this week, a bar for each day, and who did how many">
+          <figcaption>The week at a glance: what got done, and by whom.</figcaption>
+        </figure></li>
+        <li><figure>
+          <img src="../../assets/sweephearts/shopping.png" width="540" height="1200" loading="lazy" alt="The Shopping tab: a grocery list and a hardware store list">
+          <figcaption>A shared list for every store.</figcaption>
+        </figure></li>
+        <li><figure>
+          <img src="../../assets/sweephearts/reminders.png" width="540" height="1200" loading="lazy" alt="Reminders: one every morning, and one on weekday evenings for a kid">
+          <figcaption>A nudge at the time you pick, for you or your kids.</figcaption>
+        </figure></li>
+        <li><figure>
+          <img src="../../assets/sweephearts/tour.png" width="540" height="1200" loading="lazy" alt="The welcome tour explaining Backdate, Push, Skip, and Due now">
+          <figcaption>A quick tour shows new people around.</figcaption>
+        </figure></li>
+      </ul>
+      <button class="shots-nav shots-next" type="button" aria-label="More screenshots">&#8250;</button>
+    </div>
+
+    <p>
+      There's more: kids can send in finished chores and earn money for them, a vacation moves chores out
+      of the way while you're gone, and at the end of the year the Clean Sweep looks back at it all.
+    </p>
 
     <div class="note">
       <p>
-        <strong>SweepHearts isn't in the Play Store yet.</strong> To use it, you build it from the source code and
-        connect it to your own free Firebase project, so your family's data lives in your own account.
-        The <a href="build.html">build guide</a> walks through every step.
+        <strong>Not in the Play Store yet.</strong> For now you build it yourself and connect it to your own
+        free Firebase project, so your family's data stays in your account. The
+        <a href="build.html">build guide</a> walks through it step by step.
       </p>
     </div>
 
-    <h2>What it does</h2>
-    <ul class="features">
-      <li><strong>Chores on a schedule.</strong> Every few days, on chosen weekdays, on days of the month, or once a year, grouped by room. Swipe a chore to mark it done, or to backdate, push, or skip it.</li>
-      <li><strong>Filters that stick.</strong> See today, this week, or more, for yourself or anyone in the family. Your choice is remembered.</li>
-      <li><strong>History.</strong> A week-at-a-glance dashboard of what got done, by day and by person.</li>
-      <li><strong>Shopping lists.</strong> A list per store, a full-screen shopping mode, and a lock so two people don't shop the same list at once.</li>
-      <li><strong>Kids mode.</strong> Kids see only their own chores, send paid chores to a parent for review, and watch their wallet grow.</li>
-      <li><strong>Chore reminders.</strong> A notification at the times you pick, listing the chores due for the people you choose. Parents can set them up for their kids' phones.</li>
-      <li><strong>Vacations.</strong> Going away? Chores that would come due while you're gone move to before or after the trip, or get skipped.</li>
-      <li><strong>The Clean Sweep.</strong> A year-end review of the household's chores, with one-tap suggestions for better schedules.</li>
-      <li><strong>Households.</strong> Sign in with Google, then invite family with a QR code or a short code. You can belong to more than one household.</li>
-    </ul>
-
-    <h2>Requirements</h2>
+    <h2>What you need</h2>
     <ul>
-      <li>Android phones running Android 8.0 or newer. There's no iPhone version.</li>
-      <li>A Google account for each person, to sign in.</li>
-      <li>A free Firebase project (the Spark plan). No billing or credit card is needed.</li>
-      <li>An internet connection. SweepHearts is online-only and keeps no copy of your data on the phone.</li>
+      <li>Android phones running Android 8 or newer. There's no iPhone version.</li>
+      <li>A Google account for each person.</li>
+      <li>A free Firebase project. No credit card needed.</li>
     </ul>
 
     <a class="button" href="build.html">Build it yourself</a>
+    <a class="button secondary" href="https://github.com/thelastmikeonearth/SweepHearts">Source on GitHub</a>
   </main>
 
   <footer class="site-footer">
