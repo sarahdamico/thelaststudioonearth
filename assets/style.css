@@ -372,13 +372,3 @@ tr:last-child td { border-bottom: none; }
 @media (hover: hover) and (min-width: 700px) {
   .js .shots-nav { display: block; }
 }
-
-/* The big picture on a game's page */
-.key-art {
-  display: block;
-  width: 100%;
-  max-width: 560px;
-  height: auto;
-  margin: 24px 0;
-  border-radius: 12px;
-}
