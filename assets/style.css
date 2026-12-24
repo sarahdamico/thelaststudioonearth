@@ -347,6 +347,10 @@ tr:last-child td { border-bottom: none; }
   color: var(--ink-soft);
 }
 
+/* Game screenshots are wider than they are tall. */
+.shots.wide .shots-track li { width: min(480px, 84vw); }
+.shots.wide .shots-track img { border-radius: var(--radius); }
+
 .shots-nav {
   display: none;
   position: absolute;
