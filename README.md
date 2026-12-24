@@ -9,6 +9,7 @@ Plain HTML and CSS with no build step: edit the files and push.
 | `index.html` | Home: the studio logo and its projects |
 | `about.html` | About us: the team, with photos in `assets/team/` |
 | `projects/index.html` | All projects |
+| `projects/check-out-time/index.html` | Check Out Time overview |
 | `projects/sweephearts/index.html` | SweepHearts overview |
 | `projects/sweephearts/build.html` | How to build SweepHearts and connect it to your own Firebase project |
 | `assets/` | Stylesheet, script (menu and screenshot strip), studio logo, app icons, and app screenshots in `assets/sweephearts/` |
