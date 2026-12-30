@@ -393,3 +393,20 @@ tr:last-child td { border-bottom: none; }
 .project-head .part-of img { width: 24px; height: auto; border: 0; border-radius: 0; }
 .trilogy .card { color: var(--ink); }
 .part-of { display: flex; align-items: center; gap: 0.4rem; margin-top: 0.5rem !important; }
+
+/* In the dark panel, a card lights up like a window with a lamp on. */
+.trilogy a.card { transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease; }
+.trilogy a.card:hover,
+.trilogy a.card:focus-visible {
+  border-color: #e6b455;
+  background: #fff6de;
+  box-shadow: 0 0 0 2px #e6b455, 0 0 28px rgba(255, 196, 100, 0.45);
+  transform: translateY(-2px);
+  outline: none;
+}
+.trilogy a.card:hover .card-title { color: #7a2338; }
+
+@media (prefers-reduced-motion: reduce) {
+  .trilogy a.card { transition: none; }
+  .trilogy a.card:hover, .trilogy a.card:focus-visible { transform: none; }
+}
