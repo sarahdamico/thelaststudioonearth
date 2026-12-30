@@ -377,36 +377,53 @@ tr:last-child td { border-bottom: none; }
   .js .shots-nav { display: block; }
 }
 
-/* Games that belong together share one panel. */
-.trilogy {
-  background: #2b1a2e;
-  color: #f7ead0;
+/* Things that belong together share one panel. Each panel has its own colors. */
+.panel {
+  --panel: #fbe6e3;
+  --panel-ink: #7a2f45;
+  --panel-soft: #8d5562;
+  --glow: #e58b98;
+  --lit: #fff7f5;
+  background: var(--panel);
+  color: var(--panel-ink);
   border-radius: var(--radius);
   padding: 1.25rem;
   margin: 1.5rem 0;
 }
 
-.trilogy-head { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
-.trilogy-head h2 { margin: 0; }
-.trilogy-head p { margin: 0.25rem 0 0; color: #dccab6; }
-.trilogy-head img, .part-of img { image-rendering: pixelated; flex: none; }
+.panel.trilogy {
+  --panel: #2b1a2e;
+  --panel-ink: #f7ead0;
+  --panel-soft: #dccab6;
+  --glow: #e6b455;
+  --lit: #fff6de;
+}
+
+.panel-head { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
+.panel-head h2 { margin: 0; }
+.panel-head p { margin: 0.25rem 0 0; color: var(--panel-soft); }
+.panel-head img { flex: none; }
+.hero-action .button { margin-right: 0; }
+.trilogy .panel-head img, .part-of img { image-rendering: pixelated; flex: none; }
 .project-head .part-of img { width: 24px; height: auto; border: 0; border-radius: 0; }
-.trilogy .card { color: var(--ink); }
+.panel .card { color: var(--ink); }
 .part-of { display: flex; align-items: center; gap: 0.4rem; margin-top: 0.5rem !important; }
 
-/* In the dark panel, a card lights up like a window with a lamp on. */
-.trilogy a.card { transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease; }
-.trilogy a.card:hover,
-.trilogy a.card:focus-visible {
-  border-color: #e6b455;
-  background: #fff6de;
-  box-shadow: 0 0 0 2px #e6b455, 0 0 28px rgba(255, 196, 100, 0.45);
+/* A card lights up like a window with a lamp on. */
+.panel a.card { transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease; }
+.panel a.card:hover,
+.panel a.card:focus-visible {
+  border-color: var(--glow);
+  background: var(--lit);
+  box-shadow: 0 0 0 2px var(--glow), 0 0 28px color-mix(in srgb, var(--glow) 45%, transparent);
   transform: translateY(-2px);
   outline: none;
 }
-.trilogy a.card:hover .card-title { color: #7a2338; }
+.panel a.card:hover .card-title { color: #7a2338; }
+
+.hero-action { margin-top: 1.75rem; }
 
 @media (prefers-reduced-motion: reduce) {
-  .trilogy a.card { transition: none; }
-  .trilogy a.card:hover, .trilogy a.card:focus-visible { transform: none; }
+  .panel a.card { transition: none; }
+  .panel a.card:hover, .panel a.card:focus-visible { transform: none; }
 }
