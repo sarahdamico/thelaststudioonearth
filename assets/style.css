@@ -376,3 +376,20 @@ tr:last-child td { border-bottom: none; }
 @media (hover: hover) and (min-width: 700px) {
   .js .shots-nav { display: block; }
 }
+
+/* Games that belong together share one panel. */
+.trilogy {
+  background: #2b1a2e;
+  color: #f7ead0;
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  margin: 1.5rem 0;
+}
+
+.trilogy-head { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
+.trilogy-head h2 { margin: 0; }
+.trilogy-head p { margin: 0.25rem 0 0; color: #dccab6; }
+.trilogy-head img, .part-of img { image-rendering: pixelated; flex: none; }
+.project-head .part-of img { width: 24px; height: auto; border: 0; border-radius: 0; }
+.trilogy .card { color: var(--ink); }
+.part-of { display: flex; align-items: center; gap: 0.4rem; margin-top: 0.5rem !important; }
