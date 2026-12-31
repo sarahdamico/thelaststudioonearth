@@ -66,7 +66,14 @@
     window.surfaces = () => ({ used, missed });
   }
   window.prepareSurfaces = () => {
-    fetch('index.wasm'); fetch('index.pck');
+    // Download while the surfaces are prepared, and hand the same bytes to the game, so nothing is fetched twice.
+    const get = window.fetch.bind(window), early = {};
+    for (const f of ['index.wasm', 'index.pck']) early[f] = get(f).then(async (r) => new Response(await r.arrayBuffer(), { status: r.status, headers: r.headers }));
+    window.fetch = (what, ...a) => {
+      const name = String(what?.url ?? what).split('/').pop().split('?')[0];
+      if (early[name]) { const r = early[name]; delete early[name]; return r; }
+      return get(what, ...a);
+    };
     return prepare().catch((e) => console.log('Skipped preparing: ' + e));
   };
 })();
