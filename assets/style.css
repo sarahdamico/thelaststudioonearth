@@ -399,6 +399,14 @@ tr:last-child td { border-bottom: none; }
   --lit: #fff6de;
 }
 
+.panel.standalone {
+  --panel: #101a2c;
+  --panel-ink: #e9edf3;
+  --panel-soft: #a9b8cc;
+  --glow: #9db8dc;
+  --lit: #f4f8ff;
+}
+
 .panel-head { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
 .panel-head h2 { margin: 0; }
 .panel-head p { margin: 0.25rem 0 0; color: var(--panel-soft); }
