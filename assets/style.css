@@ -412,7 +412,7 @@ tr:last-child td { border-bottom: none; }
 .panel-head p { margin: 0.25rem 0 0; color: var(--panel-soft); }
 .panel-head img { flex: none; }
 .hero-action .button { margin-right: 0; }
-.trilogy .panel-head img, .standalone .panel-head img, .part-of img { image-rendering: pixelated; flex: none; }
+.panel-head img, .part-of img { image-rendering: pixelated; flex: none; }
 .project-head .part-of img { width: 24px; height: auto; border: 0; border-radius: 0; }
 .panel .card { color: var(--ink); }
 .part-of { display: flex; align-items: center; gap: 0.4rem; margin-top: 0.5rem !important; }
