@@ -67,18 +67,18 @@
 
     <section class="step" id="code">
       <h2>2. Get the code</h2>
-      <p>The code is on GitHub at <a href="https://github.com/thelastmikeonearth/SweepHearts">github.com/thelastmikeonearth/SweepHearts</a>. Download it with:</p>
-      <pre><code>git clone https://github.com/thelastmikeonearth/SweepHearts.git
-cd SweepHearts</code></pre>
+      <p>The code is on GitHub at <a href="https://github.com/sarahdamico/sweephearts-app">github.com/sarahdamico/sweephearts-app</a>. Download it with:</p>
+      <pre><code>git clone https://github.com/sarahdamico/sweephearts-app.git
+cd sweephearts-app</code></pre>
       <p>
-        Open the <code>SweepHearts</code> folder in Android Studio and let it finish syncing. If it complains about the
+        Open the <code>sweephearts-app</code> folder in Android Studio and let it finish syncing. If it complains about the
         Java version, go to <strong>Settings &rarr; Build, Execution, Deployment &rarr; Build Tools &rarr; Gradle</strong>
         and set <strong>Gradle JDK</strong> to your Java 25.
       </p>
       <p>
         Building from a terminal instead? Point <code>JAVA_HOME</code> at Java 25, and tell the build where the Android
         SDK is, either with the <code>ANDROID_HOME</code> environment variable or a <code>local.properties</code> file
-        in the <code>SweepHearts</code> folder containing a line like <code>sdk.dir=C\:\\Users\\you\\AppData\\Local\\Android\\Sdk</code>.
+        in the <code>sweephearts-app</code> folder containing a line like <code>sdk.dir=C\:\\Users\\you\\AppData\\Local\\Android\\Sdk</code>.
         Android Studio creates that file for you when it opens the project.
       </p>
     </section>
@@ -99,7 +99,7 @@ cd SweepHearts</code></pre>
 
     <section class="step" id="android-app">
       <h2>4. Register the Android app</h2>
-      <p>First, get your computer's <strong>SHA-1 fingerprint</strong>. Google sign-in only works for apps whose signing key Firebase knows about. In the <code>SweepHearts</code> folder, run:</p>
+      <p>First, get your computer's <strong>SHA-1 fingerprint</strong>. Google sign-in only works for apps whose signing key Firebase knows about. In the <code>sweephearts-app</code> folder, run:</p>
       <pre><code># macOS or Linux
 ./gradlew signingReport
 
@@ -138,7 +138,7 @@ gradlew.bat signingReport</code></pre>
         <li>Click the gear next to <strong>Project Overview</strong> and choose <strong>Project settings</strong>.</li>
         <li>On the <strong>General</strong> tab, under <strong>Your apps</strong>, select the SweepHearts Android app.</li>
         <li>Click <strong>google-services.json</strong> to download it.</li>
-        <li>Put it in the <code>app</code> folder of the code, so its path is <code>SweepHearts/app/google-services.json</code>, next to <code>app/build.gradle.kts</code>.</li>
+        <li>Put it in the <code>app</code> folder of the code, so its path is <code>sweephearts-app/app/google-services.json</code>, next to <code>app/build.gradle.kts</code>.</li>
       </ol>
       <div class="note warn">
         <p>
@@ -174,7 +174,7 @@ gradlew.bat signingReport</code></pre>
       </ol>
       <h3>Or from the command line</h3>
       <p>
-        With <a href="https://nodejs.org/">Node.js</a> installed, from the <code>SweepHearts</code> folder. The code
+        With <a href="https://nodejs.org/">Node.js</a> installed, from the <code>sweephearts-app</code> folder. The code
         is set up for the studio's own Firebase project, so first point it at yours with <code>firebase use --add</code>:
       </p>
       <pre><code>npm install
@@ -185,7 +185,7 @@ npm run deploy:firestore</code></pre>
 
     <section class="step" id="build">
       <h2>9. Build the app</h2>
-      <p>From the <code>SweepHearts</code> folder, build the version meant for phones:</p>
+      <p>From the <code>sweephearts-app</code> folder, build the version meant for phones:</p>
       <pre><code># macOS or Linux
 ./gradlew assembleBeta
 
@@ -239,7 +239,7 @@ gradlew.bat assembleBeta</code></pre>
     <section class="step" id="updating">
       <h2>12. Updating to a newer version</h2>
       <ol class="steps">
-        <li>Get the latest code: <code>git pull</code> in the <code>SweepHearts</code> folder.</li>
+        <li>Get the latest code: <code>git pull</code> in the <code>sweephearts-app</code> folder.</li>
         <li>Check whether the security rules changed: <code>git diff HEAD@{1} -- firestore.rules</code>. If it shows changes, publish the rules again as in step 8. New features often need new rules, and without them they'll fail with permission errors.</li>
         <li>Build again (step 9) and install the new APK over the old one (step 10). Your data is safe: it lives in Firebase, not on the phone.</li>
       </ol>
