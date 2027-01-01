@@ -8,6 +8,7 @@ Plain HTML and CSS with no build step: edit the files and push.
 |---|---|
 | `index.html` | Home: the studio logo and its projects |
 | `about.html` | About us: the team, with photos in `assets/team/` |
+| `support.html` | Support us: a link to Buy Me a Coffee |
 | `projects/index.html` | All projects |
 | `projects/check-out-time/index.html` | Check Out Time overview |
 | `projects/check-out-time/play/` | The playable demo, exported from the game's repo. Replace the whole folder to update it. |
